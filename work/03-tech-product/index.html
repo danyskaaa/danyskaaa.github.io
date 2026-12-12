@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detent D1 — Machined control dial for editors (concept)</title>
+  <meta name="description" content="Concept product page for Detent D1, a machined aluminium control dial for video editors, colourists and audio producers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip__inner">
+      <span>Batch 01 · reservations open</span>
+      <span class="hide-sm">No deposit · pay when your unit ships</span>
+      <span class="hide-sm">Ships March, EU &amp; UK</span>
+    </div>
+  </div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Detent home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v5"/></svg>
+        DETENT
+      </a>
+      <nav class="nav__menu" id="menu">
+        <a href="#use">01 Use</a>
+        <a href="#build">02 Build</a>
+        <a href="#spec">03 Spec</a>
+        <a href="#reserve" class="nav__cta">Reserve D1</a>
+      </nav>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Index</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="label">D1 Control Dial — rev. C</p>
+          <h1>One dial for the fiddly parts of your work.</h1>
+          <p class="lead">Detent D1 is a palm-sized, machined aluminium dial with 24 tactile steps per turn. Scrub a timeline frame by frame, nudge a colour wheel, ride a fader — without hunting for the right slider with a mouse.</p>
+          <div class="hero__actions">
+            <a href="#reserve" class="btn">Reserve from €189</a>
+            <a href="#use" class="btn btn--line">Try the dial ↓</a>
+          </div>
+        </div>
+
+        <figure class="hero__render" aria-label="Top view of the Detent D1 with dimension annotations">
+          <svg viewBox="0 0 520 520" class="render" id="heroDial" aria-hidden="true">
+            <!-- dimension lines -->
+            <g class="dim">
+              <path d="M95 470 H425"/><path d="M95 462 V478 M425 462 V478"/>
+              <text x="260" y="496" text-anchor="middle">Ø 62 mm</text>
+              <path d="M470 95 V425"/><path d="M462 95 H478 M462 425 H478"/>
+              <text x="492" y="264" text-anchor="middle" transform="rotate(90 492 264)">top view · 1 : 0.6</text>
+              <g class="annot">
+                <path d="M260 260 L392 128" class="leader"/><circle cx="392" cy="128" r="3"/>
+                <text x="400" y="122">24 detents / rev</text>
+                <path d="M118 312 L74 336" class="leader"/><circle cx="74" cy="336" r="3"/>
+                <text x="8" y="356">knurled rim</text><text x="8" y="371">0.4 mm pitch</text>
+              </g>
+            </g>
+            <g id="heroKnob" transform="translate(260 260)"></g>
+          </svg>
+          <figcaption><span>Fig. 01</span> D1 in raw bead-blasted aluminium, shown actual size on a 13″ display.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="numbers">
+          <div><dt>Weight</dt><dd>340<small> g</small></dd></div>
+          <div><dt>Body</dt><dd>6061<small> Al</small></dd></div>
+          <div><dt>Resolution</dt><dd>24<small> / rev</small></dd></div>
+          <div><dt>Battery</dt><dd>~6<small> weeks</small></dd></div>
+          <div><dt>Latency</dt><dd>&lt;4<small> ms</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- USE: interactive -->
+    <section class="use" id="use">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Use</h2>
+          <p>Each profile maps the turn, the press and the three side keys to whatever your hands do most. Drag, scroll or use the arrow keys on the dial below — it behaves like the real thing, one detent at a time.</p>
+        </header>
+
+        <div class="lab">
+          <div class="lab__modes" role="tablist" aria-label="Profiles">
+            <button role="tab" aria-selected="true" data-mode="timeline">Timeline</button>
+            <button role="tab" aria-selected="false" data-mode="colour">Colour</button>
+            <button role="tab" aria-selected="false" data-mode="audio">Audio</button>
+            <button role="tab" aria-selected="false" data-mode="brush">Brush</button>
+          </div>
+
+          <div class="lab__body">
+            <div class="lab__dial">
+              <svg viewBox="-150 -150 300 300" id="labDial" class="dial" tabindex="0" role="slider"
+                   aria-label="Detent dial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <g id="ledRing"></g>
+                <g id="labKnob"></g>
+              </svg>
+              <p class="hint" id="hint">Drag in a circle · scroll · ← →</p>
+            </div>
+
+            <div class="lab__readout">
+              <p class="label" id="modeLabel">Timeline · playhead</p>
+              <output class="readout" id="readout" aria-live="polite">00:01:12:00</output>
+              <div class="viz" id="viz"></div>
+              <table class="map">
+                <tbody id="mapRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="cases">
+      <div class="wrap">
+        <ol class="case-list">
+          <li>
+            <span class="case__n">A</span>
+            <h3>Editors</h3>
+            <p>Jog and shuttle on the dial, set in/out on the side keys. Most testers stopped reaching for J-K-L within a week.</p>
+            <span class="case__tag">Timeline profile</span>
+          </li>
+          <li>
+            <span class="case__n">B</span>
+            <h3>Colourists</h3>
+            <p>Small, repeatable nudges to lift, gamma and gain. Press to switch wheel, hold to reset the current one.</p>
+            <span class="case__tag">Colour profile</span>
+          </li>
+          <li>
+            <span class="case__n">C</span>
+            <h3>Podcast &amp; audio</h3>
+            <p>Ride a single fader through a two-hour edit, 0.5 dB per step. The LED ring doubles as a level meter.</p>
+            <span class="case__tag">Audio profile</span>
+          </li>
+          <li>
+            <span class="case__n">D</span>
+            <h3>Illustrators</h3>
+            <p>Brush size on the turn, undo on the left key, canvas rotate with the dial held down.</p>
+            <span class="case__tag">Brush profile</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BUILD -->
+    <section class="build" id="build">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Build</h2>
+          <p>Five parts, no glue. The cap comes off with a coin so you can replace the bearing or the battery yourself.</p>
+        </header>
+        <div class="build__grid">
+          <figure class="exploded">
+            <svg viewBox="0 0 440 520" aria-label="Exploded view of the D1 showing five layers">
+              <g class="layer" data-part="1">
+                <ellipse cx="200" cy="70" rx="120" ry="34" class="fill-a"/>
+                <path d="M80 70 v22 a120 34 0 0 0 240 0 v-22" class="fill-b"/>
+                <ellipse cx="200" cy="70" rx="84" ry="22" class="line"/>
+              </g>
+              <g class="layer" data-part="2">
+                <ellipse cx="200" cy="170" rx="70" ry="20" class="fill-c"/>
+                <ellipse cx="200" cy="170" rx="40" ry="11" class="fill-a"/>
+                <path d="M130 170 v12 a70 20 0 0 0 140 0 v-12" class="fill-b"/>
+              </g>
+              <g class="layer" data-part="3">
+                <ellipse cx="200" cy="255" rx="34" ry="10" class="fill-accent"/>
+                <path d="M166 255 v10 a34 10 0 0 0 68 0 v-10" class="fill-accent-d"/>
+              </g>
+              <g class="layer" data-part="4">
+                <path d="M90 340 l110 -32 l110 32 l-110 32z" class="fill-pcb"/>
+                <path d="M90 340 v8 l110 32 l110 -32 v-8 l-110 32z" class="fill-pcb-d"/>
+                <rect x="185" y="330" width="30" height="14" class="chip"/>
+                <circle cx="150" cy="342" r="5" class="pad"/><circle cx="252" cy="342" r="5" class="pad"/>
+              </g>
+              <g class="layer" data-part="5">
+                <ellipse cx="200" cy="440" rx="124" ry="36" class="fill-a"/>
+                <path d="M76 440 v36 a124 36 0 0 0 248 0 v-36" class="fill-b"/>
+                <ellipse cx="200" cy="440" rx="96" ry="26" class="line"/>
+                <rect x="186" y="466" width="28" height="8" rx="4" class="port"/>
+              </g>
+              <path class="axis" d="M200 30 V500"/>
+              <g class="callouts">
+                <path d="M320 70 H380"/><circle cx="392" cy="70" r="12"/><text x="392" y="75">1</text>
+                <path d="M270 170 H380"/><circle cx="392" cy="170" r="12"/><text x="392" y="175">2</text>
+                <path d="M234 255 H380"/><circle cx="392" cy="255" r="12"/><text x="392" y="260">3</text>
+                <path d="M310 340 H380"/><circle cx="392" cy="340" r="12"/><text x="392" y="345">4</text>
+                <path d="M324 440 H380"/><circle cx="392" cy="440" r="12"/><text x="392" y="445">5</text>
+              </g>
+            </svg>
+            <figcaption><span>Fig. 02</span> Exploded view. Hover a part to highlight it.</figcaption>
+          </figure>
+
+          <ol class="parts">
+            <li data-part="1"><b>Cap</b><span>CNC-milled 6061 aluminium, bead-blasted then anodised. Knurled rim at 0.4 mm pitch for grip with dry or gloved hands.</span></li>
+            <li data-part="2"><b>Detent ring &amp; bearing</b><span>Sealed stainless bearing with a sprung steel ball. Flip a switch on the base for smooth, detent-free rotation.</span></li>
+            <li data-part="3"><b>Magnetic encoder</b><span>Contactless 14-bit sensor, so there are no brushes to wear out. Reports each step in under 4 ms.</span></li>
+            <li data-part="4"><b>Board &amp; haptics</b><span>Linear haptic motor for an extra “bump” at range limits. Three low-profile mechanical side keys.</span></li>
+            <li data-part="5"><b>Base</b><span>Weighted base with a silicone foot so it doesn’t walk across the desk. USB-C port and 1,200 mAh cell.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEC -->
+    <section class="spec" id="spec">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Spec</h2>
+          <p>Measured on production-intent units from the pilot run. Final numbers published before Batch 01 ships.</p>
+        </header>
+        <div class="spec__grid">
+          <table class="sheet">
+            <tbody>
+              <tr><th>Dimensions</th><td>Ø 62 × 38 mm</td></tr>
+              <tr><th>Weight</th><td>340 g</td></tr>
+              <tr><th>Materials</th><td>6061 aluminium, stainless bearing, silicone foot</td></tr>
+              <tr><th>Finishes</th><td>Raw bead-blast · Graphite anodised</td></tr>
+              <tr><th>Rotation</th><td>24 detents per revolution, or smooth mode</td></tr>
+              <tr><th>Inputs</th><td>Rotate, press, press-and-turn, 3 side keys</td></tr>
+            </tbody>
+          </table>
+          <table class="sheet">
+            <tbody>
+              <tr><th>Connection</th><td>USB-C (wired) · Bluetooth LE 5.3</td></tr>
+              <tr><th>Battery</th><td>1,200 mAh · ~6 weeks at 2 h/day</td></tr>
+              <tr><th>Charging</th><td>0–80% in 45 min over USB-C</td></tr>
+              <tr><th>Compatibility</th><td>macOS 13+, Windows 10/11, Linux (HID mode)</td></tr>
+              <tr><th>Software</th><td>Profiles app, no account required</td></tr>
+              <tr><th>In the box</th><td>D1, braided USB-C cable, coin tool, spare foot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATCH + NOTES -->
+    <section class="batch">
+      <div class="wrap batch__grid">
+        <div class="batch__card">
+          <p class="label">Production</p>
+          <h3>Made in small batches.</h3>
+          <p>Bodies are machined by a family workshop near Porto; assembly and testing happen in our own studio. Each batch is capped at 500 units so we can check every dial by hand.</p>
+          <div class="progress" role="img" aria-label="312 of 500 units reserved">
+            <div class="progress__bar"><span style="width:62.4%"></span></div>
+            <div class="progress__meta"><span>Batch 01</span><span><b>312</b> / 500 reserved</span></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="label">Notes from pilot testers</p>
+          <blockquote>
+            <p>“I didn’t expect a dial to change how I edit. It’s the frame-accurate nudging — my right hand stays on the dial and my left on the keys.”</p>
+            <footer>Marta S. — documentary editor</footer>
+          </blockquote>
+          <blockquote>
+            <p>“The detents are firm without being loud. I can feel 0.5 dB steps without looking down.”</p>
+            <footer>Owen P. — podcast producer</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="wrap faq__grid">
+        <h2>Questions</h2>
+        <div>
+          <details><summary>Which apps does it work with?</summary><p>Any app that accepts keyboard shortcuts or MIDI. The Profiles app ships with presets for common editing, grading, audio and drawing software, and you can build your own.</p></details>
+          <details><summary>Do I need to install anything?</summary><p>No. In HID mode the dial works as a scroll wheel and keys out of the box. The free Profiles app adds per-app mappings and haptics.</p></details>
+          <details><summary>What if I don’t like it?</summary><p>30-day returns from delivery, and a two-year warranty on every part. Replacement bearings and feet are sold individually.</p></details>
+          <details><summary>When do I pay?</summary><p>Reserving is free. We email you an invoice when your unit has passed testing and is ready to ship.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVE -->
+    <section class="reserve" id="reserve">
+      <div class="wrap reserve__grid">
+        <div>
+          <p class="label">Batch 01 · March</p>
+          <h2>Reserve a D1.</h2>
+          <p class="reserve__copy">Pick a finish and leave an email. No card, no deposit — we’ll confirm your place in the batch and send an invoice when it ships.</p>
+        </div>
+        <form class="order" id="orderForm" novalidate>
+          <fieldset>
+            <legend>Finish</legend>
+            <div class="finishes">
+              <label><input type="radio" name="finish" value="Raw bead-blast" checked><span class="sw sw--raw"></span><span>Raw<small>€189</small></span></label>
+              <label><input type="radio" name="finish" value="Graphite anodised"><span class="sw sw--graphite"></span><span>Graphite<small>€199</small></span></label>
+            </div>
+          </fieldset>
+          <label class="field">Email<input type="email" name="email" placeholder="you@studio.com" autocomplete="email" required></label>
+          <label class="field">Country
+            <select name="country"><option>United Kingdom</option><option>Portugal</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Other EU country</option></select>
+          </label>
+          <label class="check"><input type="checkbox" name="updates" checked> Send me one email a month with build updates</label>
+          <button class="btn btn--block" type="submit">Reserve — <span id="priceBtn">€189</span></button>
+          <p class="order__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>DETENT</span>
+      <span>Concept product page · demo content · specifications illustrative</span>
+      <a href="#top">Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

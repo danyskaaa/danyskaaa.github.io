@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copperleaf Roasters — Small-batch coffee subscription (concept)</title>
+  <meta name="description" content="Concept landing page for a small-batch specialty coffee roastery with a flexible roast subscription.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Copperleaf Roasters home">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="14" transform="rotate(32 16 16)" fill="#C2603A"/><path d="M10 25c5-4 7-12 12-18" stroke="#F6EFE4" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <span>Copperleaf<em>Roasters</em></span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav__menu" id="menu">
+        <a href="#roasts">Roasts</a>
+        <a href="#subscribe">Subscription</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--small" href="#preorder">Pre-order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Roasted Tuesday · Shipped Wednesday</p>
+          <h1>Small-batch coffee that tastes like it was roasted <span class="ital">this week</span> — because it was.</h1>
+          <p class="lead">Seasonal single origins and one honest house blend, roasted in 12&nbsp;kg batches and sent to your door on a schedule you control.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#subscribe">Build your subscription</a>
+            <a class="link-arrow" href="#roasts">Explore this month’s roasts →</a>
+          </div>
+          <ul class="hero__facts">
+            <li><strong>3</strong> rotating roasts</li>
+            <li><strong>48h</strong> roast-to-ship</li>
+            <li><strong>Pause</strong> or skip anytime</li>
+          </ul>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="bag">
+            <div class="bag__fold"></div>
+            <div class="bag__label">
+              <span class="bag__brand">Copperleaf</span>
+              <span class="bag__name">House Copper</span>
+              <span class="bag__notes">cocoa · toffee · orange peel</span>
+              <span class="bag__meter"><i style="--w:55%"></i></span>
+              <span class="bag__weight">250 g · medium roast</span>
+            </div>
+          </div>
+          <div class="cup"><div class="cup__crema"></div><div class="cup__handle"></div></div>
+          <span class="bean b1"></span><span class="bean b2"></span><span class="bean b3"></span><span class="bean b4"></span>
+          <div class="stamp">Fresh<br>batch<br><b>#214</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE -->
+    <section class="values">
+      <div class="wrap values__grid">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/></svg>
+          <h3>Traceable lots</h3>
+          <p>Every bag names the farm or washing station, the variety and the process — no mystery “premium blend”.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <h3>Roasted to order</h3>
+          <p>We roast against confirmed orders only, so your coffee never sits on a warehouse shelf.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          <h3>Letterbox friendly</h3>
+          <p>Slim, compostable bags with a one-way valve that fit through most letterboxes.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+          <h3>Flexible plan</h3>
+          <p>Change grind, size or frequency in a click. Skip a delivery when you’re travelling.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROASTS -->
+    <section class="roasts" id="roasts">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">This month’s line-up</p>
+          <h2>Three roast profiles, one for every cup.</h2>
+        </div>
+        <div class="roast-grid">
+          <article class="roast roast--light">
+            <div class="roast__top"><span class="tag">Light</span><span class="origin">Ethiopia · Guji</span></div>
+            <h3>Morning Field</h3>
+            <p>Washed heirloom lots with a tea-like body. Bright and floral as a pour-over.</p>
+            <ul class="notes"><li>jasmine</li><li>peach</li><li>bergamot</li></ul>
+            <div class="meter" aria-label="Roast level light"><span style="--w:25%"></span></div>
+            <div class="roast__foot"><b>£11.50</b><span>250 g</span></div>
+          </article>
+          <article class="roast roast--medium">
+            <div class="roast__top"><span class="tag">Medium</span><span class="origin">Colombia + Brazil</span></div>
+            <h3>House Copper</h3>
+            <p>Our everyday blend. Sweet and round, forgiving in any brewer, great with milk.</p>
+            <ul class="notes"><li>cocoa</li><li>toffee</li><li>orange peel</li></ul>
+            <div class="meter" aria-label="Roast level medium"><span style="--w:55%"></span></div>
+            <div class="roast__foot"><b>£9.90</b><span>250 g</span></div>
+          </article>
+          <article class="roast roast--dark">
+            <div class="roast__top"><span class="tag">Medium-dark</span><span class="origin">Guatemala · Huehuetenango</span></div>
+            <h3>Night Kiln</h3>
+            <p>Developed for espresso — syrupy, low acidity and a long dark-chocolate finish.</p>
+            <ul class="notes"><li>dark chocolate</li><li>molasses</li><li>hazelnut</li></ul>
+            <div class="meter" aria-label="Roast level medium-dark"><span style="--w:78%"></span></div>
+            <div class="roast__foot"><b>£10.50</b><span>250 g</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIPTION BUILDER -->
+    <section class="builder" id="subscribe">
+      <div class="wrap builder__grid">
+        <div>
+          <p class="eyebrow eyebrow--light">Subscription preview</p>
+          <h2>Build your bag in four taps.</h2>
+          <form class="builder__form" id="builder" aria-label="Subscription builder">
+            <fieldset>
+              <legend>Roast</legend>
+              <div class="pills">
+                <label><input type="radio" name="roast" value="Morning Field" data-price="11.5"><span>Morning Field</span></label>
+                <label><input type="radio" name="roast" value="House Copper" data-price="9.9" checked><span>House Copper</span></label>
+                <label><input type="radio" name="roast" value="Night Kiln" data-price="10.5"><span>Night Kiln</span></label>
+                <label><input type="radio" name="roast" value="Roaster’s choice" data-price="10.5"><span>Roaster’s choice</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Grind</legend>
+              <div class="pills">
+                <label><input type="radio" name="grind" value="Whole bean" checked><span>Whole bean</span></label>
+                <label><input type="radio" name="grind" value="Espresso"><span>Espresso</span></label>
+                <label><input type="radio" name="grind" value="Filter"><span>Filter</span></label>
+                <label><input type="radio" name="grind" value="French press"><span>French press</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Bag size</legend>
+              <div class="pills">
+                <label><input type="radio" name="size" value="250 g" data-mult="1" checked><span>250 g</span></label>
+                <label><input type="radio" name="size" value="500 g" data-mult="1.9"><span>500 g</span></label>
+                <label><input type="radio" name="size" value="1 kg" data-mult="3.6"><span>1 kg</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Delivery</legend>
+              <div class="pills">
+                <label><input type="radio" name="freq" value="Every week" data-disc="0.1"><span>Weekly <small>−10%</small></span></label>
+                <label><input type="radio" name="freq" value="Every 2 weeks" data-disc="0.05" checked><span>Every 2 weeks <small>−5%</small></span></label>
+                <label><input type="radio" name="freq" value="Every month" data-disc="0"><span>Monthly</span></label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <aside class="summary" aria-live="polite">
+          <div class="summary__bag" aria-hidden="true"><span id="sumBagName">House Copper</span></div>
+          <dl>
+            <div><dt>Roast</dt><dd id="sumRoast">House Copper</dd></div>
+            <div><dt>Grind</dt><dd id="sumGrind">Whole bean</dd></div>
+            <div><dt>Size</dt><dd id="sumSize">250 g</dd></div>
+            <div><dt>Delivery</dt><dd id="sumFreq">Every 2 weeks</dd></div>
+          </dl>
+          <div class="summary__price"><span>Per delivery</span><strong id="sumPrice">£9.41</strong></div>
+          <p class="summary__note">Free shipping over £20 · cancel anytime</p>
+          <a class="btn btn--light" href="#preorder" id="useSelection">Pre-order this bag</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">From green to cup</p>
+          <h2>A short, transparent journey.</h2>
+        </div>
+        <ol class="steps">
+          <li><span>01</span><h3>Source</h3><p>We buy from importers who publish farm-gate prices, then cup every lot before committing.</p></li>
+          <li><span>02</span><h3>Roast</h3><p>Small batches profiled for sweetness. Each batch is logged and cupped the next morning.</p></li>
+          <li><span>03</span><h3>Rest &amp; pack</h3><p>Beans rest overnight, then go into compostable valve bags with a roast date on the front.</p></li>
+          <li><span>04</span><h3>Ship</h3><p>Out the door on Wednesday with tracking — most orders arrive by Friday.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF + FAQ -->
+    <section class="proof" id="faq">
+      <div class="wrap proof__grid">
+        <div class="quotes">
+          <p class="eyebrow">Notes from the first tasting club</p>
+          <blockquote>
+            <p>“The first subscription where I actually look forward to the next bag instead of forgetting I have one.”</p>
+            <footer>Hannah R. · pour-over at home</footer>
+          </blockquote>
+          <blockquote>
+            <p>“House Copper is now the default in our office machine. Skipping a week while we’re closed takes ten seconds.”</p>
+            <footer>Marco D. · runs a small design office</footer>
+          </blockquote>
+          <div class="rating"><span aria-hidden="true">★★★★★</span> 4.9 average from 120 early tasters</div>
+        </div>
+
+        <div class="faq">
+          <h2>Questions, answered.</h2>
+          <details open>
+            <summary>How fresh is the coffee when it arrives?</summary>
+            <p>Usually 2–4 days off roast. We recommend resting light roasts a few more days before brewing.</p>
+          </details>
+          <details>
+            <summary>Can I switch roasts between deliveries?</summary>
+            <p>Yes. Change roast, grind, size or frequency at any time before Monday noon for that week’s batch.</p>
+          </details>
+          <details>
+            <summary>Is the packaging really compostable?</summary>
+            <p>The bag and valve are certified for industrial composting. The label is paper with plant-based ink.</p>
+          </details>
+          <details>
+            <summary>Do you ship outside the UK?</summary>
+            <p>Not yet — this concept focuses on UK delivery. EU shipping is on the roadmap.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRE-ORDER -->
+    <section class="preorder" id="preorder">
+      <div class="wrap preorder__grid">
+        <div>
+          <p class="eyebrow">First batch · limited to 200 bags</p>
+          <h2>Reserve a spot in the next roast.</h2>
+          <p class="lead">No payment today. We’ll email you two days before roasting to confirm your bag and delivery address.</p>
+        </div>
+        <form class="form" id="preorderForm" novalidate>
+          <div class="field">
+            <label for="po-name">Your name</label>
+            <input id="po-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required>
+          </div>
+          <div class="field">
+            <label for="po-email">Email</label>
+            <input id="po-email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+          </div>
+          <div class="field">
+            <label for="po-roast">Roast</label>
+            <select id="po-roast" name="roast">
+              <option>House Copper</option>
+              <option>Morning Field</option>
+              <option>Night Kiln</option>
+              <option>Roaster’s choice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="po-notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="po-notes" name="notes" rows="3" placeholder="Brew method, grind preference, office delivery…"></textarea>
+          </div>
+          <button class="btn btn--full" type="submit">Reserve my bag</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>Copperleaf Roasters</span>
+      <span class="concept">Concept landing page · demo content</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinetic Room — Movement &amp; coaching studio (concept)</title>
+  <meta name="description" content="Concept landing page for a small-group movement and strength coaching studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Kinetic Room home">
+        <span class="brand__mark" aria-hidden="true"></span>KINETIC<span>ROOM</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav class="nav__menu" id="menu">
+        <a href="#formats">Formats</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#plans">Plans</a>
+        <a href="#faq">FAQ</a>
+        <a href="#trial" class="btn btn--lime">Book a free trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span class="dot"></span> Small-group coaching · max 10 per class</p>
+          <h1>Move better.<br>Train <span class="hl">smarter.</span><br>Feel it daily.</h1>
+          <p class="lead">Strength, mobility and conditioning programmed in 6-week blocks — coached in small groups so every rep gets a second pair of eyes.</p>
+          <div class="hero__cta">
+            <a href="#trial" class="btn btn--lime btn--lg">Claim a free trial session</a>
+            <a href="#formats" class="btn btn--ghost btn--lg">See the timetable</a>
+          </div>
+          <dl class="stats">
+            <div><dt>45</dt><dd>minute sessions</dd></div>
+            <div><dt>10</dt><dd>people per class, max</dd></div>
+            <div><dt>6</dt><dd>week progressive blocks</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <svg class="hero__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Illustration of a runner mid-stride inside a circular frame with lime motion arcs">
+            <defs>
+              <radialGradient id="disc" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#2B3036"/><stop offset="1" stop-color="#1B1E22"/></radialGradient>
+            </defs>
+            <!-- frame -->
+            <circle cx="200" cy="205" r="150" fill="url(#disc)"/>
+            <circle cx="200" cy="205" r="150" fill="none" stroke="#F4F4F1" stroke-opacity=".07"/>
+            <!-- lime accent disc -->
+            <circle cx="326" cy="64" r="34" class="accent-disc"/>
+            <!-- motion arcs trailing the runner -->
+            <path class="arc arc--a" d="M71.3 313.0 A168 168 0 0 1 62.4 108.6"/>
+            <path class="arc arc--b" d="M47.5 307.9 A184 184 0 0 1 34.6 124.3"/>
+            <!-- ground -->
+            <ellipse cx="200" cy="346" rx="96" ry="7" fill="#000" opacity=".35"/>
+            <path class="ground" d="M96 342 H304"/>
+            <!-- athlete: one natural sprint pose, smooth Bezier outlines -->
+            <g class="athlete" transform="translate(0 7.6)">
+              <g class="athlete__far">
+                <path d="M175.6 192.0 C171.2 194.8 172.6 198.7 171.3 201.9 C170.0 205.1 169.0 208.2 167.8 211.3 C166.6 214.4 165.3 217.3 164.1 220.4 C162.8 223.4 161.5 226.3 160.4 229.3 C159.2 232.4 158.3 235.5 157.3 238.6 C156.2 241.6 155.2 244.7 153.9 247.6 C152.6 250.4 151.2 253.1 149.4 255.4 C147.6 257.8 145.3 259.9 143.1 261.9 C140.8 264.0 138.2 265.7 135.9 267.9 C133.6 270.0 131.4 272.3 129.2 274.8 C127.1 277.2 125.2 280.0 123.1 282.6 C121.0 285.1 118.9 287.8 116.5 290.2 C114.2 292.6 111.6 294.6 109.1 296.9 C106.6 299.2 102.8 301.3 101.5 303.9 C100.1 306.5 99.6 310.9 101.0 312.4 C102.3 313.9 106.7 313.8 109.4 312.9 C112.2 312.0 114.6 309.1 117.3 307.2 C120.0 305.3 122.6 303.2 125.5 301.4 C128.4 299.6 131.5 298.1 134.5 296.4 C137.5 294.6 140.7 293.1 143.6 291.1 C146.4 289.2 149.2 287.0 151.7 284.5 C154.2 282.0 156.4 279.1 158.6 276.2 C160.9 273.4 162.9 270.3 165.2 267.4 C167.4 264.5 169.7 261.5 172.0 258.7 C174.2 255.9 176.6 253.2 178.7 250.4 C180.9 247.6 183.1 244.9 185.0 242.0 C186.9 239.1 188.5 236.0 190.2 233.0 C191.9 230.0 193.4 226.9 195.0 224.0 C196.7 221.0 198.4 218.0 200.0 215.2 C201.6 212.3 204.8 212.0 204.4 207.0 C204.0 202.0 202.3 187.6 197.5 185.1 C192.7 182.6 180.0 189.2 175.6 192.0Z"/>
+                <path d="M197.0 128.3 C196.7 131.6 198.8 132.2 199.8 134.4 C200.8 136.6 201.9 139.0 202.9 141.4 C204.0 143.7 205.0 146.1 206.1 148.5 C207.2 150.9 208.1 153.3 209.3 155.7 C210.6 158.1 212.0 160.4 213.5 162.8 C215.1 165.1 216.6 167.4 218.6 169.7 C220.5 172.0 222.0 175.1 225.3 176.8 C228.6 178.4 234.9 179.9 238.6 179.6 C242.4 179.2 245.2 176.5 247.7 174.7 C250.2 173.0 252.0 170.9 253.8 168.9 C255.7 166.9 257.3 164.7 258.9 162.6 C260.5 160.5 261.9 158.3 263.4 156.1 C264.9 154.0 266.3 151.8 267.7 149.8 C269.2 147.9 271.4 146.5 272.2 144.4 C273.0 142.3 273.5 138.5 272.4 137.3 C271.2 136.1 267.4 136.1 265.3 137.1 C263.2 138.1 261.4 141.2 259.6 143.1 C257.8 145.1 256.1 146.9 254.3 148.7 C252.5 150.5 250.7 152.3 249.0 154.0 C247.2 155.7 245.4 157.4 243.7 159.0 C242.0 160.6 240.1 162.3 238.6 163.5 C237.1 164.8 235.4 166.1 234.6 166.6 C233.8 167.0 234.3 167.3 233.7 166.4 C233.1 165.6 231.7 163.5 230.8 161.7 C229.9 159.8 229.2 157.4 228.4 155.2 C227.6 153.0 226.9 150.7 226.1 148.4 C225.2 146.1 224.2 143.8 223.4 141.5 C222.5 139.2 221.7 136.8 220.9 134.4 C220.1 132.0 219.4 129.6 218.5 127.1 C217.6 124.5 218.1 121.1 215.3 119.1 C212.4 117.0 204.5 113.0 201.5 114.6 C198.4 116.1 197.3 125.0 197.0 128.3Z"/>
+                <circle cx="271.1" cy="138.6" r="6.5"/>
+                <path class="shoe shoe--far" d="M96.7 307.7 C97.2 309.0 98.0 309.0 98.4 309.5 C98.8 309.9 98.8 310.1 99.0 310.4 C99.2 310.7 99.3 311.0 99.4 311.3 C99.6 311.7 99.7 312.1 99.9 312.6 C100.1 313.0 100.3 313.6 100.5 314.1 C100.7 314.6 100.9 315.2 101.2 315.7 C101.4 316.2 101.7 316.8 102.0 317.3 C102.3 317.9 102.7 318.4 103.0 318.9 C103.3 319.5 103.6 320.0 104.0 320.6 C104.3 321.1 104.7 321.7 105.0 322.2 C105.3 322.8 105.7 323.4 106.0 323.9 C106.3 324.5 106.5 325.0 106.8 325.6 C107.1 326.1 107.4 326.7 107.8 327.2 C108.2 327.7 108.6 328.2 109.0 328.7 C109.4 329.2 109.9 329.7 110.3 330.2 C110.6 330.7 110.5 331.2 111.2 331.8 C112.0 332.5 113.5 334.2 114.7 334.3 C115.9 334.5 117.8 333.6 118.6 332.6 C119.3 331.6 119.0 329.4 119.0 328.4 C119.0 327.4 118.6 327.2 118.5 326.6 C118.3 325.9 118.3 325.3 118.2 324.6 C118.1 324.0 118.0 323.3 117.9 322.7 C117.7 322.1 117.5 321.5 117.3 320.9 C117.1 320.3 116.8 319.8 116.6 319.2 C116.4 318.6 116.2 318.0 116.1 317.4 C115.9 316.8 115.8 316.2 115.6 315.6 C115.5 315.0 115.3 314.4 115.2 313.8 C115.0 313.2 114.8 312.6 114.6 312.0 C114.4 311.3 114.2 310.7 114.0 310.1 C113.8 309.5 113.5 308.9 113.2 308.3 C112.9 307.7 112.5 307.1 112.2 306.4 C111.8 305.8 111.3 305.1 110.8 304.4 C110.3 303.7 109.7 302.9 109.1 302.3 C108.5 301.6 107.7 300.9 107.2 300.4 C106.7 300.0 107.3 300.0 106.2 299.5 C105.0 299.1 102.0 297.1 100.3 297.5 C98.5 297.8 96.1 299.9 95.5 301.6 C94.9 303.3 96.2 306.4 96.7 307.7Z"/>
+              </g>
+              <g class="athlete__near">
+                <path d="M197.8 210.7 C202.2 210.0 203.0 206.0 204.7 202.6 C206.3 199.3 207.0 195.5 207.9 190.6 C208.7 185.8 207.9 179.3 209.6 173.6 C211.2 167.8 215.8 162.2 217.7 156.3 C219.6 150.3 220.9 142.9 221.0 137.9 C221.1 132.9 219.4 129.7 218.3 126.3 C217.3 122.9 215.0 120.6 214.6 117.6 C214.2 114.6 218.0 110.4 216.0 108.4 C214.1 106.4 205.5 104.5 202.8 105.6 C200.2 106.6 202.0 112.0 200.1 114.5 C198.2 117.0 193.7 117.9 191.4 120.6 C189.2 123.3 187.9 125.9 186.7 130.7 C185.6 135.4 185.5 143.1 184.7 149.3 C183.9 155.4 183.6 162.0 182.1 167.7 C180.5 173.5 176.7 179.0 175.5 183.7 C174.2 188.5 174.2 192.5 174.7 196.3 C175.2 200.0 174.4 204.1 178.3 206.5 C182.1 208.9 193.5 211.3 197.8 210.7Z"/>
+                <path d="M183.2 214.9 C186.6 219.3 191.2 217.6 194.8 218.5 C198.4 219.5 201.6 219.9 204.8 220.7 C208.1 221.5 211.3 222.3 214.4 223.2 C217.5 224.0 220.5 225.0 223.6 225.7 C226.6 226.5 229.7 227.0 232.5 227.7 C235.4 228.5 238.6 229.5 240.6 230.4 C242.7 231.2 244.2 231.9 244.8 233.0 C245.5 234.1 245.0 235.0 244.4 236.9 C243.9 238.7 242.5 241.4 241.5 244.1 C240.5 246.7 239.4 249.7 238.4 252.7 C237.5 255.7 236.7 259.1 235.7 262.3 C234.7 265.5 233.8 268.7 232.4 271.8 C231.1 274.9 229.3 277.7 227.7 280.9 C226.2 284.1 223.3 287.8 223.1 290.9 C222.9 293.9 224.4 298.3 226.3 299.1 C228.3 299.9 232.4 297.7 234.6 295.8 C236.8 294.0 237.8 290.6 239.5 287.8 C241.3 285.1 243.1 282.1 245.2 279.4 C247.3 276.6 249.8 274.0 252.1 271.2 C254.3 268.5 256.8 265.8 258.8 262.7 C260.8 259.6 262.6 256.4 263.8 252.6 C265.0 248.8 266.2 244.9 266.1 240.1 C266.1 235.4 265.4 228.7 263.3 224.1 C261.1 219.5 256.6 215.5 253.3 212.3 C250.0 209.1 246.9 207.1 243.7 204.9 C240.4 202.7 237.2 200.7 233.9 199.0 C230.6 197.3 227.1 196.0 223.8 194.7 C220.5 193.4 217.1 192.2 213.9 191.0 C210.7 189.7 207.3 188.4 204.5 187.2 C201.6 186.0 201.8 183.1 196.8 184.1 C191.8 185.0 176.8 187.6 174.6 192.7 C172.3 197.9 179.8 210.6 183.2 214.9Z"/>
+                <path d="M200.8 114.1 C197.4 113.8 197.2 115.9 195.2 117.0 C193.2 118.0 190.8 119.2 188.6 120.3 C186.4 121.4 184.2 122.6 181.9 123.7 C179.6 124.8 177.2 125.8 174.9 127.1 C172.7 128.4 170.5 129.8 168.3 131.4 C166.2 133.0 164.0 134.7 161.8 136.6 C159.7 138.6 157.3 139.9 155.5 142.9 C153.7 146.0 151.2 151.2 150.9 154.8 C150.6 158.5 152.3 162.0 153.5 164.9 C154.7 167.7 156.4 169.8 158.0 172.0 C159.6 174.1 161.5 176.0 163.3 177.9 C165.1 179.8 167.0 181.5 168.8 183.3 C170.6 185.0 172.6 186.7 174.2 188.4 C175.8 190.0 176.7 192.2 178.6 193.3 C180.6 194.4 184.4 195.8 185.9 194.8 C187.4 193.8 187.9 189.8 187.4 187.5 C186.8 185.2 184.0 183.1 182.5 181.0 C180.9 179.0 179.4 177.1 178.0 175.1 C176.6 173.1 175.3 171.2 174.0 169.2 C172.7 167.3 171.4 165.3 170.3 163.5 C169.1 161.6 167.9 159.5 167.0 158.0 C166.2 156.4 165.5 154.9 165.3 154.0 C165.1 153.1 164.9 153.3 165.8 152.5 C166.7 151.7 168.9 150.2 170.7 149.3 C172.6 148.3 174.7 147.6 176.8 146.8 C178.9 146.0 181.2 145.3 183.4 144.4 C185.5 143.5 187.6 142.5 189.8 141.6 C192.1 140.8 194.3 140.0 196.7 139.2 C199.0 138.3 201.2 137.7 203.7 136.7 C206.1 135.7 209.4 136.4 211.4 133.3 C213.4 130.3 217.5 121.6 215.7 118.4 C214.0 115.2 204.2 114.3 200.8 114.1Z"/>
+                <ellipse cx="212.9" cy="98.3" rx="14.0" ry="16.0" transform="rotate(14 212.9 98.3)"/>
+                <circle cx="184.6" cy="193.1" r="6.8"/>
+                <path class="shoe" d="M220.8 297.1 C221.8 298.0 222.1 297.6 222.7 297.8 C223.3 298.1 223.9 298.4 224.6 298.7 C225.2 299.0 225.8 299.3 226.4 299.6 C227.0 299.9 227.6 300.2 228.2 300.4 C228.9 300.7 229.5 301.0 230.1 301.2 C230.7 301.5 231.4 301.7 232.0 302.0 C232.7 302.2 233.3 302.3 234.0 302.5 C234.6 302.7 235.3 302.8 236.0 303.0 C236.6 303.1 237.3 303.3 238.0 303.4 C238.6 303.5 239.3 303.7 240.0 303.8 C240.6 304.0 241.3 304.2 241.9 304.3 C242.6 304.5 243.2 304.8 243.9 305.0 C244.5 305.1 245.2 305.3 245.9 305.4 C246.6 305.5 247.3 305.6 248.0 305.6 C248.7 305.7 249.4 305.7 250.0 305.9 C250.7 306.0 251.0 306.4 252.0 306.3 C253.1 306.3 255.3 306.4 256.2 305.6 C257.2 304.8 257.9 302.8 257.7 301.6 C257.5 300.4 255.7 299.0 254.9 298.3 C254.2 297.6 253.7 297.8 253.1 297.4 C252.5 297.1 252.0 296.6 251.4 296.2 C250.8 295.9 250.2 295.4 249.6 295.1 C249.1 294.7 248.4 294.4 247.8 294.2 C247.2 293.9 246.6 293.7 245.9 293.4 C245.3 293.1 244.7 292.8 244.1 292.5 C243.5 292.2 242.9 291.9 242.3 291.5 C241.7 291.2 241.1 290.9 240.5 290.6 C239.9 290.3 239.3 289.9 238.7 289.6 C238.0 289.4 237.4 289.1 236.8 288.8 C236.2 288.6 235.5 288.3 234.9 288.1 C234.2 287.9 233.6 287.7 232.9 287.6 C232.3 287.4 231.6 287.2 231.0 287.0 C230.3 286.9 229.6 286.7 229.0 286.5 C228.3 286.4 227.7 286.2 227.0 286.0 C226.4 285.8 226.4 285.3 225.1 285.3 C223.7 285.4 220.3 285.3 218.9 286.4 C217.5 287.6 216.5 290.5 216.8 292.3 C217.1 294.1 219.8 296.2 220.8 297.1Z"/>
+              </g>
+            </g>
+          </svg>
+          <div class="card card--next">
+            <span class="card__label">Next class</span>
+            <strong>Mobility Flow</strong>
+            <span>Today · 07:00 · Studio B</span>
+            <div class="spots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i></div>
+            <small>4 spots left</small>
+          </div>
+          <div class="card card--streak">
+            <span class="card__label">Avg. members</span>
+            <strong>3.2×</strong>
+            <span>sessions / week</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Strength</span><span>Mobility</span><span>Conditioning</span><span>Recovery</span><span>Open gym</span>
+        <span>Strength</span><span>Mobility</span><span>Conditioning</span><span>Recovery</span><span>Open gym</span>
+      </div>
+    </div>
+
+    <!-- FORMATS / TIMETABLE -->
+    <section class="formats" id="formats">
+      <div class="wrap">
+        <div class="head">
+          <h2>Training formats</h2>
+          <p>Pick a format to preview this week’s timetable. Every class scales from first-timer to seasoned lifter.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Training formats">
+          <button role="tab" aria-selected="true" data-format="strength">Strength</button>
+          <button role="tab" aria-selected="false" data-format="mobility">Mobility</button>
+          <button role="tab" aria-selected="false" data-format="conditioning">Conditioning</button>
+          <button role="tab" aria-selected="false" data-format="recovery">Recovery</button>
+        </div>
+        <div class="formats__grid">
+          <article class="format-info" id="formatInfo" aria-live="polite">
+            <span class="badge" id="fBadge">Build</span>
+            <h3 id="fTitle">Strength Foundations</h3>
+            <p id="fDesc">Barbell and kettlebell fundamentals with progressive loading. Technique first, then intensity.</p>
+            <ul class="meta" id="fMeta"><li>45 min</li><li>All levels</li><li>Coach-led</li></ul>
+          </article>
+          <ul class="timetable" id="timetable"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COACHES -->
+    <section class="coaches" id="coaches">
+      <div class="wrap">
+        <div class="head head--split">
+          <h2>Coaches who actually watch your form.</h2>
+          <p>Every coach holds a recognised strength &amp; conditioning certification and runs no more than four classes a day.</p>
+        </div>
+        <div class="coach-grid">
+          <article class="coach">
+            <div class="coach__photo c1"><span>NO</span></div>
+            <h3>Nadia Okafor</h3>
+            <p class="role">Head coach · Strength</p>
+            <p>Former competitive rower. Loves teaching the deadlift to people who are nervous about it.</p>
+            <ul class="chips"><li>Barbell</li><li>Beginners</li></ul>
+          </article>
+          <article class="coach">
+            <div class="coach__photo c2"><span>JL</span></div>
+            <h3>Jonas Lindqvist</h3>
+            <p class="role">Mobility &amp; recovery</p>
+            <p>Physio background. Builds the joint-friendly warm-ups and the Sunday recovery sessions.</p>
+            <ul class="chips"><li>Mobility</li><li>Return from injury</li></ul>
+          </article>
+          <article class="coach">
+            <div class="coach__photo c3"><span>PS</span></div>
+            <h3>Priya Shah</h3>
+            <p class="role">Conditioning</p>
+            <p>Designs the interval blocks — tough, short and always scaled so you finish strong.</p>
+            <ul class="chips"><li>Engine</li><li>Kettlebells</li></ul>
+          </article>
+          <article class="coach">
+            <div class="coach__photo c4"><span>MR</span></div>
+            <h3>Mateo Ruiz</h3>
+            <p class="role">Programs &amp; 1:1</p>
+            <p>Writes the 6-week blocks and runs personal coaching for specific goals.</p>
+            <ul class="chips"><li>Programming</li><li>1:1</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="plans" id="plans">
+      <div class="wrap">
+        <div class="head">
+          <h2>Simple memberships</h2>
+          <p>No joining fee. Cancel or freeze with 7 days’ notice.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan">
+            <h3>Drop-in</h3>
+            <p class="price">£16<span>/ class</span></p>
+            <ul><li>Any group class</li><li>Book up to 3 days ahead</li><li>Towel &amp; locker included</li></ul>
+            <a href="#trial" class="btn btn--dark">Start with a trial</a>
+          </article>
+          <article class="plan plan--featured">
+            <span class="ribbon">Most popular</span>
+            <h3>8-class pack</h3>
+            <p class="price">£104<span>/ month</span></p>
+            <ul><li>2 classes a week</li><li>Progress check every block</li><li>Bring a friend once a month</li></ul>
+            <a href="#trial" class="btn btn--lime">Start with a trial</a>
+          </article>
+          <article class="plan">
+            <h3>Unlimited</h3>
+            <p class="price">£149<span>/ month</span></p>
+            <ul><li>Every class + open gym</li><li>Priority booking</li><li>Quarterly movement screen</li></ul>
+            <a href="#trial" class="btn btn--dark">Start with a trial</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF + FAQ -->
+    <section class="proof" id="faq">
+      <div class="wrap proof__grid">
+        <div>
+          <h2>Members, in their words.</h2>
+          <div class="reviews">
+            <figure>
+              <blockquote>“I came in with a cranky lower back and zero gym confidence. Twelve weeks later I deadlifted my bodyweight — with perfect form.”</blockquote>
+              <figcaption><b>Elena K.</b> · member since the pilot block</figcaption>
+            </figure>
+            <figure>
+              <blockquote>“Small groups make the difference. The coach knows my name, my numbers and when I’m sandbagging.”</blockquote>
+              <figcaption><b>Tom W.</b> · 3× a week, before work</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="faq">
+          <details open><summary>I’m new to training. Is this for me?</summary><p>Yes. Your free trial includes a 10-minute movement check so the coach can scale every exercise for you.</p></details>
+          <details><summary>What should I bring?</summary><p>Comfortable clothes, trainers and water. We provide towels, chalk and all equipment.</p></details>
+          <details><summary>Can I freeze my membership?</summary><p>You can freeze for up to 8 weeks a year for travel, illness or injury — no fee.</p></details>
+          <details><summary>Do you offer 1:1 coaching?</summary><p>Yes, 1:1 sessions are available as add-ons or as a standalone 6-week program.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIAL -->
+    <section class="trial" id="trial">
+      <div class="wrap trial__grid">
+        <div class="trial__copy">
+          <h2>Your first session is on us.</h2>
+          <p>Tell us what you’re after and when you can train. A coach will confirm a slot within one working day.</p>
+          <ul class="checks">
+            <li>45-minute coached class</li>
+            <li>Movement check &amp; goal chat</li>
+            <li>No card details needed</li>
+          </ul>
+        </div>
+        <form class="form" id="trialForm" novalidate>
+          <div class="row">
+            <label>First name<input name="name" type="text" autocomplete="given-name" placeholder="Sam" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" placeholder="sam@example.com" required></label>
+          </div>
+          <label>Format
+            <select name="format">
+              <option>Strength</option><option>Mobility</option><option>Conditioning</option><option>Not sure yet</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Preferred time</legend>
+            <div class="seg">
+              <label><input type="radio" name="time" value="morning" checked><span>Morning</span></label>
+              <label><input type="radio" name="time" value="lunch"><span>Lunch</span></label>
+              <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--lime btn--lg btn--full" type="submit">Book my free trial</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>KINETIC<span>ROOM</span></span>
+      <span>Concept landing page · demo content</span>
+      <a href="#top">Top ↑</a>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

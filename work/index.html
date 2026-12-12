@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio sites — preview hub</title>
+<style>
+  :root{
+    --bg:#0E0F12; --panel:#16181D; --panel-2:#1D2026; --line:#2A2E36; --text:#E8EAED; --muted:#8B919C; --accent:#7C9CFF;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);display:grid;grid-template-columns:320px 1fr;overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* sidebar */
+  .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .side__head{padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+  .side__head h1{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .side__head p{font-size:13px;color:var(--muted);margin-top:4px}
+  .sites{list-style:none;overflow:auto;padding:10px;flex:1}
+  .site{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:14px;margin-bottom:6px;transition:background .15s ease,border-color .15s ease}
+  .site:hover{background:var(--panel-2)}
+  .site.active{background:var(--panel-2);border-color:var(--line)}
+  .site__top{display:flex;align-items:center;gap:10px}
+  .site__num{font-family:var(--mono);font-size:11px;color:var(--muted);width:22px}
+  .site__name{font-weight:600;font-size:15px;flex:1}
+  .swatches{display:flex}
+  .swatches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--panel);margin-left:-5px}
+  .site.active .swatches i{border-color:var(--panel-2)}
+  .site__desc{font-size:12.5px;color:var(--muted);margin:6px 0 0 32px;line-height:1.45}
+  .site__links{display:flex;gap:12px;margin:8px 0 0 32px;font-size:12px}
+  .site__links a{color:var(--accent);text-decoration:none}
+  .side__foot{padding:14px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+  kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--text)}
+
+  /* main */
+  .main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{background:none;border:0;border-radius:7px;padding:6px 12px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .seg button:hover{color:var(--text)}
+  .seg button.on{background:var(--panel-2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+  .seg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .dims{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+  .spacer{flex:1}
+  .tool{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .tool:hover{border-color:#3A3F49}
+
+  .stage{flex:1;min-height:0;position:relative;overflow:auto;display:grid;place-items:center;padding:28px;
+    background:radial-gradient(circle at 50% 0%,#1A1D24,var(--bg) 70%)}
+  .device{position:relative;flex:none;transition:width .35s ease,height .35s ease}
+  .device__frame{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;overflow:hidden;
+    border-radius:10px;box-shadow:0 0 0 1px #2F333B,0 30px 80px rgba(0,0,0,.5)}
+  .device.is-mobile .device__frame,.device.is-tablet .device__frame{border-radius:34px;box-shadow:0 0 0 10px #22252B,0 0 0 11px #353943,0 30px 80px rgba(0,0,0,.55)}
+  .device iframe{display:block;border:0;width:100%;height:100%;background:#fff}
+
+  /* overview grid */
+  .grid{display:none;grid-template-columns:repeat(3,1fr);gap:22px;width:100%;align-self:start}
+  .stage.overview .device{display:none}
+  .stage.overview .grid{display:grid}
+  .thumb{background:none;border:0;text-align:left}
+  .thumb__box{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#fff}
+  .thumb iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+  .thumb__label{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;color:var(--muted)}
+  .thumb__label b{color:var(--text);font-weight:600}
+  .thumb:hover .thumb__box{box-shadow:0 0 0 2px var(--accent)}
+
+  /* clean mode for recordings */
+  body.clean{grid-template-columns:0 1fr}
+  body.clean .side,body.clean .bar{display:none}
+  body.clean .stage{padding:20px;background:var(--bg)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1}
+
+  @media (max-width:900px){
+    body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+    .side{border-right:0;border-bottom:1px solid var(--line)}
+    .sites{display:flex;overflow-x:auto;gap:6px}
+    .site{min-width:240px;margin:0}
+    .side__foot{display:none}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+  <aside class="side">
+    <div class="side__head">
+      <h1>Portfolio sites</h1>
+      <p>5 concept landing pages · preview hub</p>
+    </div>
+    <ul class="sites" id="sites"></ul>
+    <div class="side__foot">
+      <kbd>1</kbd>–<kbd>5</kbd> site · <kbd>D</kbd> <kbd>L</kbd> <kbd>T</kbd> <kbd>M</kbd> viewport<br>
+      <kbd>F</kbd> fit / 100% · <kbd>G</kbd> overview · <kbd>R</kbd> reload<br>
+      <kbd>H</kbd> clean mode for recording · <kbd>Esc</kbd> exit
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="bar">
+      <div class="seg" id="vpSeg" role="group" aria-label="Viewport"></div>
+      <span class="dims" id="dims"></span>
+      <div class="spacer"></div>
+      <div class="seg" role="group" aria-label="Zoom">
+        <button id="fitBtn" class="on">Fit</button><button id="realBtn">100%</button>
+      </div>
+      <button class="tool" id="gridBtn">▦ Overview</button>
+      <button class="tool" id="reloadBtn">↻ Reload</button>
+      <a class="tool" id="openBtn" target="_blank" rel="noopener">Open ↗</a>
+      <button class="tool" id="cleanBtn">Clean mode</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="device" id="device"><div class="device__frame" id="frame"><iframe id="iframe" title="Site preview"></iframe></div></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+  <div class="toast" id="toast">Clean mode — press H or Esc to exit</div>
+
+<script>
+(() => {
+  const SITES = [
+    { dir: '01-coffee-roastery',  name: 'Copperleaf Roasters', desc: 'Specialty coffee & roast subscription — cream, espresso & terracotta.', colors: ['#F6EFE4', '#2B1B14', '#C2603A'] },
+    { dir: '02-fitness-studio',   name: 'Kinetic Room',        desc: 'Movement & coaching studio — charcoal contrast with lime accent.',      colors: ['#F4F4F1', '#16181B', '#C6F432'] },
+    { dir: '03-tech-product',     name: 'Detent D1',           desc: 'Machined control dial — industrial spec-sheet layout, interactive dial, reservation form.', colors: ['#E8E5DE', '#1B1B19', '#EE5A24'] },
+    { dir: '04-subscription-planner', name: 'Ledgerline',        desc: 'Recurring-expense planner — dark UI, live charts, savings calculator, pricing comparison.', colors: ['#4FE3B0', '#9C8CFF', '#20262D'] },
+    { dir: '05-creative-studio',  name: 'Halfmoon',            desc: 'Brand & web studio — restrained type, case studies, process, brief form.', colors: ['#F5F4F0', '#161616', '#2B44C7'] },
+  ];
+  const VIEWPORTS = {
+    desktop: { w: 1440, h: 900,  label: 'Desktop', key: 'd', icon: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+    laptop:  { w: 1280, h: 800,  label: 'Laptop',  key: 'l', icon: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>' },
+    tablet:  { w: 768,  h: 1024, label: 'Tablet',  key: 't', icon: '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/>' },
+    mobile:  { w: 390,  h: 844,  label: 'Mobile',  key: 'm', icon: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>' },
+  };
+
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.hash.slice(1));
+  let state = {
+    site: Math.min(Math.max(+(params.get('site') || 1), 1), SITES.length) - 1,
+    vp: VIEWPORTS[params.get('vp')] ? params.get('vp') : 'desktop',
+    fit: params.get('zoom') !== '100',
+    overview: params.get('view') === 'grid',
+  };
+
+  /* build sidebar */
+  $('sites').innerHTML = SITES.map((s, i) => `
+    <li><button class="site" data-i="${i}">
+      <div class="site__top"><span class="site__num">0${i + 1}</span><span class="site__name">${s.name}</span>
+        <span class="swatches">${s.colors.map(c => `<i style="background:${c}"></i>`).join('')}</span></div>
+      <p class="site__desc">${s.desc}</p>
+      <div class="site__links"><a href="${s.dir}/index.html" target="_blank" rel="noopener">Open in new tab ↗</a><span style="color:var(--muted)">${s.dir}</span></div>
+    </button></li>`).join('');
+  $('sites').addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const b = e.target.closest('.site'); if (!b) return;
+    state.site = +b.dataset.i; state.overview = false; render();
+  });
+
+  /* viewport buttons */
+  $('vpSeg').innerHTML = Object.entries(VIEWPORTS).map(([k, v]) =>
+    `<button data-vp="${k}" title="${v.label} (${v.key.toUpperCase()})"><svg viewBox="0 0 24 24">${v.icon}</svg>${v.label}</button>`).join('');
+  $('vpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.vp = b.dataset.vp; state.overview = false; render(); } });
+
+  /* overview thumbnails (live, scaled) */
+  $('grid').innerHTML = SITES.map((s, i) => `
+    <button class="thumb" data-i="${i}">
+      <div class="thumb__box"><iframe src="${s.dir}/index.html" title="${s.name} thumbnail" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="thumb__label"><b>${s.name}</b><span>0${i + 1}</span></div>
+    </button>`).join('');
+  $('grid').addEventListener('click', e => { const b = e.target.closest('.thumb'); if (b) { state.site = +b.dataset.i; state.overview = false; render(); } });
+
+  const stage = $('stage'), device = $('device'), frame = $('frame'), iframe = $('iframe');
+
+  function layout() {
+    if (state.overview) {
+      document.querySelectorAll('.thumb__box').forEach(box => {
+        box.querySelector('iframe').style.transform = `scale(${box.clientWidth / 1440})`;
+      });
+      return;
+    }
+    const vp = VIEWPORTS[state.vp];
+    const pad = document.body.classList.contains('clean') ? 40 : 56;
+    const avW = stage.clientWidth - pad, avH = stage.clientHeight - pad;
+    const scale = state.fit ? Math.min(1, avW / vp.w, avH / vp.h) : 1;
+    frame.style.width = vp.w + 'px';
+    frame.style.height = vp.h + 'px';
+    frame.style.transform = `scale(${scale})`;
+    device.style.width = vp.w * scale + 'px';
+    device.style.height = vp.h * scale + 'px';
+    device.className = 'device is-' + state.vp;
+    $('dims').textContent = `${vp.w} × ${vp.h}` + (scale < 1 ? ` · ${Math.round(scale * 100)}%` : '');
+  }
+
+  let loaded = null;
+  function render() {
+    const s = SITES[state.site];
+    if (loaded !== s.dir) { iframe.src = s.dir + '/index.html'; loaded = s.dir; }
+    $('openBtn').href = s.dir + '/index.html';
+    document.querySelectorAll('.site').forEach((b, i) => b.classList.toggle('active', i === state.site));
+    document.querySelectorAll('#vpSeg button').forEach(b => b.classList.toggle('on', b.dataset.vp === state.vp && !state.overview));
+    $('fitBtn').classList.toggle('on', state.fit);
+    $('realBtn').classList.toggle('on', !state.fit);
+    $('gridBtn').classList.toggle('on', state.overview);
+    stage.classList.toggle('overview', state.overview);
+    document.title = state.overview ? 'All sites — preview hub' : `${s.name} · ${VIEWPORTS[state.vp].label} — preview hub`;
+    history.replaceState(null, '', `#site=${state.site + 1}&vp=${state.vp}&zoom=${state.fit ? 'fit' : '100'}${state.overview ? '&view=grid' : ''}`);
+    requestAnimationFrame(layout);
+  }
+
+  $('fitBtn').onclick = () => { state.fit = true; render(); };
+  $('realBtn').onclick = () => { state.fit = false; render(); };
+  $('gridBtn').onclick = () => { state.overview = !state.overview; render(); };
+  $('reloadBtn').onclick = () => { iframe.contentWindow ? iframe.contentWindow.location.reload() : (iframe.src = iframe.src); };
+
+  const toast = $('toast');
+  function clean(on) {
+    document.body.classList.toggle('clean', on);
+    toast.classList.toggle('show', on);
+    if (on) setTimeout(() => toast.classList.remove('show'), 1500);
+    requestAnimationFrame(layout);
+  }
+  $('cleanBtn').onclick = () => clean(true);
+
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k >= '1' && k <= String(SITES.length)) { state.site = +k - 1; state.overview = false; render(); }
+    const vp = Object.entries(VIEWPORTS).find(([, v]) => v.key === k);
+    if (vp) { state.vp = vp[0]; state.overview = false; render(); }
+    if (k === 'f') { state.fit = !state.fit; render(); }
+    if (k === 'g') { state.overview = !state.overview; render(); }
+    if (k === 'r') $('reloadBtn').click();
+    if (k === 'h') clean(!document.body.classList.contains('clean'));
+    if (k === 'escape') clean(false);
+  });
+  addEventListener('resize', layout);
+  new ResizeObserver(layout).observe(stage);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — Recurring-expense planner for small teams (concept)</title>
+  <meta name="description" content="Concept landing page for Ledgerline, a dark-mode planner that tracks subscriptions and recurring costs for freelancers and small teams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Ledgerline home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 15.5h4M7 11.5h10M7 7.5h7"/></svg>
+        Ledgerline
+      </a>
+      <nav class="nav__menu" id="menu">
+        <a href="#product">Product</a>
+        <a href="#savings">Savings</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#start" class="btn btn--sm">Start free</a>
+      </nav>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span class="pulse"></span>Concept · recurring-expense planner</p>
+          <h1>Know exactly what leaves your account <span class="hl">next month.</span></h1>
+          <p class="lead">Ledgerline finds every subscription, seat and annual renewal your team pays for, shows what’s due when, and flags the ones nobody uses anymore.</p>
+          <form class="hero__form" id="heroForm" novalidate>
+            <label class="sr-only" for="heroEmail">Work email</label>
+            <input id="heroEmail" type="email" placeholder="you@studio.com" autocomplete="email">
+            <button class="btn" type="submit">Start free</button>
+          </form>
+          <p class="hero__note" id="heroNote">14-day trial · read-only bank access · cancel in two clicks</p>
+          <ul class="for">
+            <li>Freelancers</li><li>Design studios</li><li>Small agencies</li><li>Bootstrapped SaaS</li>
+          </ul>
+        </div>
+
+        <!-- App mockup -->
+        <div class="app" role="img" aria-label="Ledgerline dashboard showing monthly recurring spend and upcoming renewals">
+          <div class="app__top">
+            <div class="ws"><span class="ws__logo">N</span><div><b>Northpoint Studio</b><small>6 people · EUR</small></div></div>
+            <div class="seg" id="rangeSeg">
+              <button class="on" data-range="month">Month</button><button data-range="quarter">Quarter</button><button data-range="year">Year</button>
+            </div>
+          </div>
+
+          <div class="app__kpis">
+            <div class="kpi kpi--main">
+              <span class="kpi__label" id="kpiLabel">Recurring this month</span>
+              <strong class="kpi__value" id="kpiValue">€1,284.60</strong>
+              <span class="delta up" id="kpiDelta">+4.2% vs last month</span>
+            </div>
+            <div class="kpi"><span class="kpi__label">Active subscriptions</span><strong>23</strong><span class="kpi__sub">across 6 categories</span></div>
+            <div class="kpi"><span class="kpi__label">Flagged</span><strong class="warn">3</strong><span class="kpi__sub">€187/mo at risk</span></div>
+          </div>
+
+          <div class="app__chart">
+            <svg id="heroChart" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="axis" id="heroAxis"></div>
+          </div>
+
+          <div class="app__list">
+            <div class="list__head"><span>Due in the next 14 days</span><span>Amount</span></div>
+            <div class="row"><span class="ico c1">D</span><span class="name">Design suite<small>4 seats · Dec 3</small></span><span class="amt">€96.00</span></div>
+            <div class="row"><span class="ico c2">H</span><span class="name">Cloud hosting<small>Dec 5 · <em class="flag flag--up">+18% from Jan</em></small></span><span class="amt">€148.20</span></div>
+            <div class="row"><span class="ico c3">A</span><span class="name">Accounting software<small>Dec 9</small></span><span class="amt">€38.00</span></div>
+            <div class="row"><span class="ico c4">S</span><span class="name">Stock images<small>Dec 18 · <em class="flag">unused 52 days</em></small></span><span class="amt">€29.00</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCT ================= -->
+    <section class="product" id="product">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Product</p>
+          <h2>Everything recurring, in one calm view.</h2>
+          <p>Connect a card or bank account in read-only mode, forward invoices, or import a CSV. Ledgerline detects what repeats and keeps the picture current.</p>
+        </header>
+
+        <div class="grid">
+          <!-- Calendar -->
+          <article class="tile tile--wide">
+            <div class="tile__text">
+              <h3>Renewal calendar</h3>
+              <p>See which days money leaves — and the big annual renewals hiding in month eleven.</p>
+            </div>
+            <div class="cal" aria-label="December renewals calendar">
+              <div class="cal__head"><span>December</span><span class="mono">€1,284.60 due</span></div>
+              <div class="cal__dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <div class="cal__grid" id="calGrid"></div>
+              <div class="cal__tip" id="calTip">Hover a day to see what renews</div>
+            </div>
+          </article>
+
+          <!-- Donut -->
+          <article class="tile">
+            <div class="tile__text">
+              <h3>Where it goes</h3>
+              <p>Spend by category, per month.</p>
+            </div>
+            <div class="donut">
+              <svg viewBox="0 0 120 120" id="donut" aria-label="Spend by category"></svg>
+              <div class="donut__center"><b id="donutVal">31%</b><span id="donutLab">Design</span></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+          </article>
+
+          <!-- Price change -->
+          <article class="tile">
+            <div class="tile__text">
+              <h3>Price-change alerts</h3>
+              <p>We compare each charge with the last one and tell you before the increase lands.</p>
+            </div>
+            <div class="alert">
+              <div class="alert__top"><span class="ico c2">H</span><div><b>Cloud hosting</b><small>Next charge Jan 5</small></div><span class="pill pill--warn">+18%</span></div>
+              <div class="compare">
+                <div><span>Current</span><b class="mono">€148.20</b></div>
+                <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h32M28 1l6 5-6 5"/></svg>
+                <div><span>From Jan</span><b class="mono warn">€174.90</b></div>
+              </div>
+              <div class="alert__actions"><span class="chip-btn">Review plan</span><span class="chip-btn chip-btn--ghost">Snooze</span></div>
+            </div>
+          </article>
+
+          <!-- Seat audit -->
+          <article class="tile">
+            <div class="tile__text">
+              <h3>Seat audit</h3>
+              <p>Paid seats nobody has used in 30+ days.</p>
+            </div>
+            <ul class="seats">
+              <li><span class="av">JM</span><span>Video calls</span><span class="mono muted">41 d</span><button class="toggle on" aria-pressed="true" aria-label="Mark Video calls seat for removal"></button></li>
+              <li><span class="av">AR</span><span>Design suite</span><span class="mono muted">33 d</span><button class="toggle on" aria-pressed="true" aria-label="Mark Design suite seat for removal"></button></li>
+              <li><span class="av">KT</span><span>Stock images</span><span class="mono muted">52 d</span><button class="toggle" aria-pressed="false" aria-label="Mark Stock images seat for removal"></button></li>
+            </ul>
+            <p class="seats__sum">Removing selected: <b class="mono good" id="seatSum">€36.00/mo</b></p>
+          </article>
+
+          <!-- Client split -->
+          <article class="tile">
+            <div class="tile__text">
+              <h3>Cost per client</h3>
+              <p>Tag tools to clients or projects and bill them accurately.</p>
+            </div>
+            <ul class="bars" id="clientBars">
+              <li><span>Harbour Coffee</span><i style="--w:72%"></i><b class="mono">€312</b></li>
+              <li><span>Mirelle Clinic</span><i style="--w:54%"></i><b class="mono">€234</b></li>
+              <li><span>Internal</span><i style="--w:88%"></i><b class="mono">€381</b></li>
+              <li><span>Unassigned</span><i class="muted-bar" style="--w:36%"></i><b class="mono">€158</b></li>
+            </ul>
+          </article>
+
+          <!-- Currency -->
+          <article class="tile tile--wide tile--row">
+            <div class="tile__text">
+              <h3>Multi-currency, one total</h3>
+              <p>Charges in dollars, pounds or kroner are converted at the rate on the day they posted, so your total matches the bank.</p>
+            </div>
+            <table class="fx">
+              <thead><tr><th>Charge</th><th>Original</th><th>Rate</th><th>In EUR</th></tr></thead>
+              <tbody>
+                <tr><td>Design suite</td><td class="mono">$104.00</td><td class="mono muted">0.923</td><td class="mono">€96.00</td></tr>
+                <tr><td>Font licence</td><td class="mono">£22.00</td><td class="mono muted">1.168</td><td class="mono">€25.70</td></tr>
+                <tr><td>Analytics</td><td class="mono">kr 149.00</td><td class="mono muted">0.134</td><td class="mono">€19.97</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAVINGS CALCULATOR ================= -->
+    <section class="savings" id="savings">
+      <div class="wrap savings__grid">
+        <div class="calc">
+          <p class="eyebrow">Savings estimate</p>
+          <h2>What is your team quietly paying for?</h2>
+          <div class="slider">
+            <label for="sSubs">Subscriptions <output id="oSubs">24</output></label>
+            <input type="range" id="sSubs" min="5" max="80" value="24">
+          </div>
+          <div class="slider">
+            <label for="sAvg">Average monthly cost <output id="oAvg">€42</output></label>
+            <input type="range" id="sAvg" min="5" max="120" value="42">
+          </div>
+          <div class="slider">
+            <label for="sTeam">Team size <output id="oTeam">6</output></label>
+            <input type="range" id="sTeam" min="1" max="30" value="6">
+          </div>
+          <p class="calc__note">Based on averages from early pilot workspaces: 8–16% of recurring spend was unused seats or duplicates, plus ~3% in unnoticed price increases. Illustrative only.</p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result__big">
+            <span>Estimated yearly savings</span>
+            <strong id="rSave">€1,940</strong>
+            <small id="rPay">Pays for itself in about 3 weeks</small>
+          </div>
+          <div class="compare-bars">
+            <div class="cb"><span>Today</span><div class="cb__track"><i id="bNow" style="width:100%"></i></div><b class="mono" id="vNow">€12,096</b></div>
+            <div class="cb"><span>With Ledgerline</span><div class="cb__track"><i id="bAfter" class="good-bar" style="width:84%"></i></div><b class="mono" id="vAfter">€10,156</b></div>
+          </div>
+          <dl class="breakdown">
+            <div><dt>Unused seats &amp; duplicates</dt><dd class="mono" id="rWaste">€1,331 / yr</dd></div>
+            <div><dt>Price increases caught early</dt><dd class="mono" id="rInc">€363 / yr</dd></div>
+            <div><dt>Suggested plan</dt><dd id="rPlan">Team · €18 / mo</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW ================= -->
+    <section class="how">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Setup</p>
+          <h2>Ten minutes from sign-up to a full picture.</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="mono step__n">01</span>
+            <h3>Connect</h3>
+            <p>Link a bank or card in read-only mode, forward invoices to your workspace address, or drop in a CSV.</p>
+            <div class="step__ui"><span class="mono">invoices@northpoint.ledgerline.example</span></div>
+          </li>
+          <li>
+            <span class="mono step__n">02</span>
+            <h3>Review</h3>
+            <p>We group charges into subscriptions and suggest categories and owners. Confirm or fix with one click.</p>
+            <div class="step__ui"><span class="pill">Design</span><span class="pill">Infrastructure</span><span class="pill pill--ghost">+ owner</span></div>
+          </li>
+          <li>
+            <span class="mono step__n">03</span>
+            <h3>Stay ahead</h3>
+            <p>A short weekly digest: what renews, what changed price, and which seats look idle.</p>
+            <div class="step__ui"><span class="dotline"></span><span class="mono">Mon 09:00 · weekly digest</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <header class="sec-head sec-head--split">
+          <div>
+            <p class="eyebrow">Pricing</p>
+            <h2>Priced per workspace, not per seat.</h2>
+          </div>
+          <div class="billing" role="group" aria-label="Billing period">
+            <button class="on" data-bill="monthly">Monthly</button>
+            <button data-bill="yearly">Yearly <span class="save">−2 months</span></button>
+          </div>
+        </header>
+
+        <div class="plan-tabs" role="group" aria-label="Compare plan">
+          <button data-show="solo">Solo</button><button data-show="team" class="on">Team</button><button data-show="studio">Studio</button>
+        </div>
+        <div class="table-wrap">
+          <table class="plans" id="plansTable" data-show="team">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col" data-plan="solo"><span class="plan">Solo</span><span class="price"><b data-m="6" data-y="5">€6</b>/mo</span><span class="who">One person, side projects</span></th>
+                <th scope="col" data-plan="team" class="pop"><span class="plan">Team <em>Popular</em></span><span class="price"><b data-m="18" data-y="15">€18</b>/mo</span><span class="who">Studios up to 10 people</span></th>
+                <th scope="col" data-plan="studio"><span class="plan">Studio</span><span class="price"><b data-m="39" data-y="32">€39</b>/mo</span><span class="who">Agencies up to 30 people</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Tracked subscriptions</th><td>50</td><td class="pop">Unlimited</td><td>Unlimited</td></tr>
+              <tr><th scope="row">People in workspace</th><td>1</td><td class="pop">10</td><td>30</td></tr>
+              <tr><th scope="row">Bank &amp; card connections</th><td>1</td><td class="pop">3</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Renewal calendar &amp; digest</th><td><i class="yes"></i></td><td class="pop"><i class="yes"></i></td><td><i class="yes"></i></td></tr>
+              <tr><th scope="row">Price-change alerts</th><td><i class="yes"></i></td><td class="pop"><i class="yes"></i></td><td><i class="yes"></i></td></tr>
+              <tr><th scope="row">Seat audit</th><td><i class="no"></i></td><td class="pop"><i class="yes"></i></td><td><i class="yes"></i></td></tr>
+              <tr><th scope="row">Cost per client / project</th><td><i class="no"></i></td><td class="pop"><i class="yes"></i></td><td><i class="yes"></i></td></tr>
+              <tr><th scope="row">Approval before new tools</th><td><i class="no"></i></td><td class="pop"><i class="no"></i></td><td><i class="yes"></i></td></tr>
+              <tr><th scope="row">Export</th><td>CSV</td><td class="pop">CSV</td><td>CSV + API</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th></th>
+                <td><a href="#start" class="btn btn--line btn--sm" data-choose="Solo">Choose Solo</a></td>
+                <td class="pop"><a href="#start" class="btn btn--sm" data-choose="Team">Choose Team</a></td>
+                <td><a href="#start" class="btn btn--line btn--sm" data-choose="Studio">Choose Studio</a></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="pricing__note" id="billNote">Billed monthly. Prices exclude VAT. All plans start with a 14-day trial.</p>
+      </div>
+    </section>
+
+    <!-- ================= TRUST ================= -->
+    <section class="trust">
+      <div class="wrap trust__grid">
+        <div><span class="mono">ACCESS</span><p>Read-only bank connections. We can never move money.</p></div>
+        <div><span class="mono">HOSTING</span><p>Data stored in the EU (Frankfurt), encrypted at rest.</p></div>
+        <div><span class="mono">EXPORT</span><p>Your data, any time, as CSV. Delete the workspace in one step.</p></div>
+        <div><span class="mono">BUSINESS MODEL</span><p>Paid plans only. No ads, no selling data, no affiliate “deals”.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= PROOF + FAQ ================= -->
+    <section class="proof" id="faq">
+      <div class="wrap proof__grid">
+        <div class="quotes">
+          <p class="eyebrow">From the pilot</p>
+          <figure>
+            <blockquote>“We found two design-tool plans for the same team and a hosting account from a client who left last year. That paid for Ledgerline for a decade.”</blockquote>
+            <figcaption><span class="av">RV</span><span><b>Rui V.</b> · runs a 7-person web studio</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote>“The Monday digest is the only finance email I actually read. Three lines, done.”</blockquote>
+            <figcaption><span class="av av--2">EK</span><span><b>Emma K.</b> · freelance motion designer</span></figcaption>
+          </figure>
+        </div>
+        <div class="faq">
+          <h2>Questions</h2>
+          <details open><summary>Do I have to connect my bank?</summary><p>No. You can forward invoices or import a CSV instead. Bank connections just keep things up to date automatically.</p></details>
+          <details><summary>Can Ledgerline cancel subscriptions for me?</summary><p>Not directly — we show you exactly where to cancel and remind you before the next charge. We think that decision should stay with you.</p></details>
+          <details><summary>Which currencies are supported?</summary><p>Any currency your bank reports. Totals are shown in your workspace currency using the rate on the day of each charge.</p></details>
+          <details><summary>What happens after the trial?</summary><p>Nothing is charged automatically. We ask you to pick a plan; if you don’t, the workspace becomes read-only for 30 days, then is deleted.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= START ================= -->
+    <section class="start" id="start">
+      <div class="wrap">
+        <div class="start__card">
+          <div class="start__copy">
+            <h2>Start your 14-day trial.</h2>
+            <p>Set up a workspace now — you can connect accounts later.</p>
+            <ul class="ticks"><li>No card required</li><li>Import from CSV in minutes</li><li>Invite your team when ready</li></ul>
+          </div>
+          <form class="start__form" id="startForm" novalidate>
+            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@studio.com" required></label>
+            <label>Workspace name<input name="workspace" type="text" placeholder="Northpoint Studio" required></label>
+            <div class="two">
+              <label>Plan
+                <select name="plan"><option>Solo</option><option selected>Team</option><option>Studio</option></select>
+              </label>
+              <label>Currency
+                <select name="currency"><option>EUR</option><option>GBP</option><option>USD</option><option>SEK</option><option>DKK</option></select>
+              </label>
+            </div>
+            <button class="btn btn--block" type="submit">Create workspace</button>
+            <p class="form__msg" role="status" aria-live="polite"></p>
+          </form>
+          <div class="done" id="done" hidden>
+            <span class="done__icon" aria-hidden="true"></span>
+            <h3 id="doneTitle">Workspace ready</h3>
+            <p id="doneText"></p>
+            <code class="mono" id="doneUrl"></code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="brand brand--sm">Ledgerline</span>
+      <span>Concept landing page · demo content · figures illustrative</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
